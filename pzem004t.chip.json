@@ -1,0 +1,5 @@
+{
+  "name": "PZEM-004T",
+  "author": "SmartDesk",
+  "pins": [ "VCC", "RX", "TX", "GND", "OCC" ]
+}

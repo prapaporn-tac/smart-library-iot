@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "author": "Jakkapat Srimek",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard", "id": "bb1", "top": 169.8, "left": -102.8, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -124.8, "left": 264.04, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -35.26,
+      "left": 441.83,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir1",
+      "top": -149.6,
+      "left": 136.62,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": 60.8,
+      "left": -66.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -32.2,
+      "left": 0,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -220.5, "left": -24.6, "attrs": {} },
+    { "type": "chip-pzem004t", "id": "pzem1", "top": -66.18, "left": -148.8, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:21", "bb1:49t.a", "green", [ "h0" ] ],
+    [ "esp:22", "bb1:50t.a", "green", [ "h0" ] ],
+    [ "esp:GND.2", "bb1:48t.a", "black", [ "v0" ] ],
+    [ "esp:3V3", "bb1:47t.a", "green", [ "h0" ] ],
+    [ "oled1:GND", "bb1:48t.b", "black", [ "v0" ] ],
+    [ "oled1:VCC", "bb1:47t.b", "red", [ "v0" ] ],
+    [ "oled1:SCL", "bb1:50t.b", "green", [ "v0" ] ],
+    [ "oled1:SDA", "bb1:49t.b", "green", [ "v0" ] ],
+    [ "pir1:VCC", "bb1:47t.c", "red", [ "v9.6", "h57.6" ] ],
+    [ "pir1:GND", "bb1:48t.c", "black", [ "v0" ] ],
+    [ "esp:14", "bb1:37t.a", "green", [ "v0" ] ],
+    [ "btn1:1.l", "bb1:37t.b", "green", [ "h0" ] ],
+    [ "ldr1:VCC", "bb1:47t.e", "red", [ "h0" ] ],
+    [ "ldr1:GND", "bb1:48t.e", "black", [ "h0" ] ],
+    [ "esp:34", "bb1:41t.a", "green", [ "h0" ] ],
+    [ "ldr1:AO", "bb1:41t.b", "green", [ "h0" ] ],
+    [ "btn1:2.l", "esp:GND.2", "green", [ "h0" ] ],
+    [ "pir1:OUT", "esp:13", "green", [ "v0" ] ],
+    [ "dht1:VCC", "esp:3V3", "red", [] ],
+    [ "dht1:GND", "esp:GND.1", "black", [] ],
+    [ "dht1:SDA", "esp:4", "green", [] ],
+    [ "pzem1:VCC", "esp:3V3", "red", [] ],
+    [ "pzem1:GND", "esp:GND.3", "black", [] ],
+    [ "pzem1:TX", "esp:16", "green", [] ],
+    [ "pzem1:RX", "esp:17", "green", [] ],
+    [ "pzem1:OCC", "esp:13", "green", [] ]
+  ],
+  "dependencies": {}
+}
